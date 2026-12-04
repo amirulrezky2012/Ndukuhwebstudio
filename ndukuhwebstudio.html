@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ndukuh Web Studio</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { overflow-x: hidden; width: 100%; }
+
+        header { background: linear-gradient(135deg, #000000, #b140e9); padding: 12px 30px 12px 25px; margin: -20px -20px 0; border-bottom: 3px solid #b026ff; border-radius: 0 0 14px 14px; box-shadow: 0 0 12px #b026ff, 0 0 28px rgba(176, 38, 255, 0.6), inset 0 0 18px rgba(176, 38, 255, 0.3); position: relative; }
+        @font-face { font-family: 'Playfair Lokal', serif; src: url('PlayfairDisplay-Italic-VariableFont_wght.ttf'); }
+        @font-face { font-family: 'Instrumen Lokal', serif; src: url('assets/fontstyle/InstrumentSerif-Italic.ttf'); }
+        @font-face { font-family: 'StoryScript'; src: url('assets/fontstyle/StoryScript-Regular.ttf'); }
+        @font-face { font-family: 'Cinzel'; src: url('assets/fontstyle/Cinzel-VariableFont.ttf'); }
+        .header-title { color: #fff; font-weight: bold; font-family: 'Playfair Lokal', serif; font-size: 20px; text-align: left; padding: 4px 8px; text-shadow: 0 0 5px #b026ff, 0 0 10px #b026ff, 0 0 20px #b026ff, 0 0 40px #9246f0, 0 0 80px #9246f0; }
+        .header-subtitle { color: #fff; font-weight: bold; font-family: 'Instrumen Lokal', serif; font-style: italic; font-size: 15px; text-align: left; padding: 2px 8px; text-shadow: 0 0 5px #b026ff, 0 0 10px #b026ff, 0 0 20px #b026ff, 0 0 40px #9246f0, 0 0 80px #9246f0; }
+
+        body { background-image: url('assets/image/ndukuhtech.png'); background-size: cover; background-position: center; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; min-height: 100vh; padding: 20px; background-attachment: fixed; background-color: #0a0a0a; }
+
+        .btn-whatsapp { display: flex; align-items: center; justify-content: center; gap: 12px; background: linear-gradient(135deg, #25d366, #128c7e); color: #fff; font-size: 1.2rem; font-weight: 700; padding: 16px 30px; border: none; border-radius: 50px; cursor: pointer; width: 80%; max-width: 500px; margin: 20px auto 40px; text-decoration: none; box-shadow: 0 0 30px rgba(37, 211, 102, 0.4); transition: all 0.3s ease; }
+        .btn-whatsapp:hover { transform: scale(1.05); box-shadow: 0 0 50px rgba(37, 211, 102, 0.6); }
+        .btn-whatsapp .icon { width: 28px; height: 28px; object-fit: contain; filter: brightness(0) invert(1); }
+
+        .produk-grid { display: grid; grid-template-columns: 1fr; gap: 20px; max-width: 500px; margin: 0 auto; }
+        .produk-card { background: linear-gradient(135deg, #b023d1, #000000); border-radius: 16px; overflow: hidden; cursor: pointer; transition: all 0.3s ease; border: 2px solid #9b59b6; box-shadow: 0 0 15px rgba(155, 89, 182, 0.25); }
+        .produk-card:hover { transform: translateY(-6px); border-color: #b026ff; box-shadow: 0 0 20px rgba(155, 89, 182, 0.4), 0 0 40px rgba(176, 38, 255, 0.2); }
+        .produk-card:active { transform: scale(0.98); }
+        .produk-card .card-image { width: 100%; height: 220px; object-fit: cover; display: block; }
+        .produk-card .card-body { padding: 16px 18px; }
+        .produk-card .card-title { font-size: 19.5px; font-weight: 700; color: #fff; font-family: 'Cinzel'; margin-bottom: 6px; line-height: 1.4; word-wrap: break-word; }
+        .badge { display: inline-block; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-bottom: 6px; letter-spacing: 1px; text-transform: uppercase; }
+        .badge.bronze { background: linear-gradient(135deg, #cd7f32, #8b4513); }
+        .badge.business { background: linear-gradient(135deg, #57cd32, #138b19); }
+        .badge.portofolio { background: linear-gradient(135deg, #ffea10, #c78119); }
+        .badge.default { background: linear-gradient(135deg, #3498db, #2980b9); }
+        .produk-card .card-fitur { font-size: 11px; font-weight: 800; color: #c8c8c8; margin-bottom: 6px; letter-spacing: 0.5px; }
+        .produk-card .card-price { font-size: 1.25rem; font-family: 'Cinzel'; font-weight: 800; color: #fff; }
+        .produk-card .card-price span { font-size: 0.9rem; font-weight: 600; }
+
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.75); z-index: 1000; justify-content: center; align-items: center; backdrop-filter: blur(5px); padding: 15px; }
+        .modal-overlay.active { display: flex; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .modal-content { background: #1a1a2e; border: 2px solid #9b59b6; border-radius: 20px; padding: 20px 18px; max-width: 360px; width: 95%; text-align: center; position: relative; box-shadow: 0 0 20px rgba(155, 89, 182, 0.4), 0 0 60px rgba(155, 89, 182, 0.2); animation: slideUp 0.4s ease; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(50px) scale(0.9); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .modal-content .modal-image { width: 100%; max-height: 150px; object-fit: cover; border-radius: 12px; margin-bottom: 12px; }
+        .modal-content .modal-title { font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 4px; line-height: 1.3; }
+        .modal-content .modal-fitur { font-size: 12px; font-weight: 800; color: #b0b0b0; margin-bottom: 6px; letter-spacing: 0.5px; }
+        .modal-content .modal-price { font-size: 1.4rem; font-weight: 800; color: #e0e0e0; margin-bottom: 15px; }
+        .modal-content .btn-wrapper { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: nowrap; margin-top: 5px; }
+        .modal-content .btn-pesan { display: inline-block; background: #9b59b6; color: #fff; font-size: 0.95rem; font-weight: 700; padding: 10px 22px; border: 2px solid #9b59b6; border-radius: 50px; cursor: pointer; text-decoration: none; transition: all 0.3s ease; box-shadow: 0 0 15px rgba(155, 89, 182, 0.5); flex: 1; max-width: 140px; text-align: center; }
+        .modal-content .btn-pesan:hover { background: transparent; transform: scale(1.05); }
+        .modal-content .btn-batal { display: inline-block; background: #000; color: #fff; font-size: 0.95rem; font-weight: 700; padding: 10px 22px; border: 2px solid #9b59b6; border-radius: 50px; cursor: pointer; text-decoration: none; transition: all 0.3s ease; flex: 1; max-width: 140px; text-align: center; }
+        .modal-content .btn-batal:hover { background: #9b59b6; transform: scale(1.05); }
+        .modal-content .btn-close { position: absolute; top: 10px; right: 14px; background: none; border: none; color: #fff; font-size: 1.6rem; cursor: pointer; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; }
+
+        .admin-fab { position: fixed; bottom: 20px; right: 20px; background: #1a1a2e; border: 2px solid #9b59b6; color: #fff; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 0 15px rgba(155, 89, 182, 0.5); z-index: 900; font-size: 1.5rem; transition: all 0.3s ease; }
+        .admin-fab:hover { transform: scale(1.1); background: #9b59b6; }
+        .admin-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(8px); padding: 20px; }
+        .admin-overlay.active { display: flex; animation: fadeIn 0.3s ease; }
+        .admin-panel { background: #1a1a2e; border: 2px solid #9b59b6; border-radius: 20px; padding: 24px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; box-shadow: 0 0 30px rgba(155, 89, 182, 0.4); }
+        .admin-panel h2 { color: #fff; font-family: 'Cinzel'; text-align: center; margin-bottom: 20px; font-size: 1.5rem; }
+        .auth-note { background: rgba(176, 38, 255, 0.12); border: 1px solid #9b59b6; color: #d8b4fe; font-size: 0.82rem; line-height: 1.5; padding: 10px 12px; border-radius: 10px; margin-bottom: 16px; text-align: center; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; color: #c8c8c8; font-size: 0.9rem; margin-bottom: 5px; font-weight: 600; }
+        .form-group input { width: 100%; padding: 10px; background: #0a0a0a; border: 1px solid #9b59b6; border-radius: 8px; color: #fff; font-family: inherit; }
+        .form-group input:focus { outline: none; border-color: #b026ff; box-shadow: 0 0 10px rgba(176, 38, 255, 0.3); }
+        .btn-primary { width: 100%; padding: 12px; background: linear-gradient(135deg, #9b59b6, #b026ff); color: #fff; border: none; border-radius: 8px; font-weight: bold; font-size: 1rem; cursor: pointer; transition: all 0.3s; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 20px rgba(155, 89, 182, 0.6); }
+        .btn-secondary { background: #333; margin-top: 10px; }
+        .link-btn { background: none; border: none; color: #b026ff; font-size: 0.85rem; cursor: pointer; margin-top: 12px; text-decoration: underline; display: block; width: 100%; text-align: center; }
+        .link-btn:hover { color: #d8b4fe; }
+        .product-list-admin { margin-top: 20px; border-top: 1px solid #9b59b6; padding-top: 20px; }
+        .product-item-admin { background: #0a0a0a; border: 1px solid #9b59b6; border-radius: 8px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; color: #fff; }
+        .product-item-admin img { width: 50px; height: 50px; object-fit: cover; border-radius: 6px; margin-right: 12px; }
+        .product-info-admin { flex: 1; }
+        .product-info-admin h4 { font-size: 0.95rem; margin-bottom: 4px; }
+        .product-info-admin p { font-size: 0.8rem; color: #b0b0b0; }
+        .btn-delete { background: #e74c3c; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; }
+        .hidden { display: none !important; }
+        .storage-warning { background: rgba(231, 76, 60, 0.2); border: 1px solid #e74c3c; color: #ff9999; padding: 10px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 15px; text-align: center; }
+
+        /* ===== DIALOG KUSTOM (DELETE & ALERT) ===== */
+        .c-dialog { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.82); backdrop-filter: blur(6px); z-index: 3000; justify-content: center; align-items: center; padding: 20px; }
+        .c-dialog.active { display: flex; animation: fadeIn 0.25s ease; }
+        .c-box { background: #1a1a2e; border: 2px solid #9b59b6; border-radius: 20px; padding: 26px 22px; max-width: 360px; width: 100%; text-align: center; box-shadow: 0 0 35px rgba(155,89,182,0.5); animation: slideUp 0.3s ease; }
+        .c-ring { width: 74px; height: 74px; margin: 0 auto 14px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; background: rgba(231,76,60,0.15); border: 2px solid #e74c3c; animation: pulseRing 1.6s ease infinite; }
+        .c-ring.blue { background: rgba(155,89,182,0.15); border-color: #9b59b6; animation: none; }
+        @keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(231,76,60,0.5); } 70% { box-shadow: 0 0 0 14px rgba(231,76,60,0); } 100% { box-shadow: 0 0 0 0 rgba(231,76,60,0); } }
+        .c-title { color: #fff; font-family: 'Cinzel'; font-size: 1.25rem; margin-bottom: 6px; }
+        .c-sub { color: #b0b0b0; font-size: 0.85rem; margin-bottom: 4px; }
+        .c-prod { color: #d8b4fe; font-weight: 700; font-size: 1rem; background: #0a0a0a; border: 1px dashed #9b59b6; border-radius: 8px; padding: 8px 12px; margin: 6px 0 14px; word-break: break-word; }
+        .c-text { color: #c8c8c8; font-size: 0.9rem; line-height: 1.5; margin-bottom: 20px; }
+        .c-btns { display: flex; gap: 12px; }
+        .c-btn { flex: 1; padding: 12px 0; border-radius: 50px; font-weight: 700; font-size: 0.95rem; cursor: pointer; border: 2px solid #9b59b6; transition: all 0.25s; }
+        .c-yes { background: linear-gradient(135deg,#e74c3c,#c0392b); border-color:#e74c3c; color:#fff; }
+        .c-yes:hover { transform: scale(1.05); box-shadow: 0 0 18px rgba(231,76,60,0.6); }
+        .c-no { background: #000; color: #fff; }
+        .c-no:hover { background: #9b59b6; transform: scale(1.05); }
+        .c-ok { background: linear-gradient(135deg,#9b59b6,#b026ff); border-color:#9b59b6; color:#fff; }
+        .c-ok:hover { transform: scale(1.05); box-shadow: 0 0 18px rgba(155,89,182,0.6); }
+
+        @media (max-width: 600px) {
+            .produk-grid { gap: 16px; max-width: 100%; }
+            .produk-card .card-image { height: 190px; }
+            .produk-card .card-body { padding: 14px 16px; }
+            .produk-card .card-title { font-size: 1rem; }
+            .header-title { font-size: 18px; }
+            .header-subtitle { font-size: 12px; }
+            .modal-content { padding: 16px 14px; max-width: 320px; }
+            .admin-panel { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="header-title">Ndukuh Web Studio</h1>
+        <h2 class="header-subtitle">Building Digital Experiences</h2>
+    </header>
+
+    <a href="https://wa.me/62895417139248" class="btn-whatsapp" target="_blank">
+        <img src="assets/ikon/messageikon.png" class="icon" alt="Message">
+        Whatsapp
+    </a>
+
+    <div class="produk-grid" id="produkGrid"></div>
+
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+        <div class="modal-content">
+            <button class="btn-close" onclick="closeModal()">&times;</button>
+            <img src="" class="modal-image" id="modalImage" alt="Produk">
+            <span class="badge" id="modalCategory">Kategori</span>
+            <div class="modal-title" id="modalTitle">Nama Produk</div>
+            <div class="modal-fitur" id="modalFitur">HTML, CSS, JAVASCRIPT</div>
+            <div class="modal-price" id="modalPrice">Rp 0</div>
+            <div class="btn-wrapper">
+                <a href="#" class="btn-pesan" id="btnPesan" target="_blank">Pesan</a>
+                <button class="btn-batal" onclick="closeModal()">Batalkan</button>
+            </div>
+        </div>
+    </div>
+
+    <button class="admin-fab" onclick="openAdminPanel()" title="Admin Panel">⚙️</button>
+
+    <div class="admin-overlay" id="adminOverlay">
+        <div class="admin-panel">
+            <button class="btn-close" onclick="closeAdminPanel()" style="position:absolute; top:10px; right:14px;">&times;</button>
+
+            <!-- ===== AREA AUTH (BELUM LOGIN) ===== -->
+            <div id="authSection">
+                <!-- VIEW 1: KLAIM ADMIN PERTAMA (tampil jika belum ada owner) -->
+                <div id="viewClaim">
+                    <h2>Klaim Admin</h2>
+                    <div class="auth-note">🔒 Hanya <b>orang pertama</b> yang mengisi form ini yang menjadi Admin tetap. Setelah diklaim, tidak ada orang lain yang bisa login admin di perangkat ini.</div>
+                    <form onsubmit="handleClaim(event)">
+                        <div class="form-group"><label>Username Admin</label><input type="text" id="claimUser" required placeholder="Tentukan username Anda"></div>
+                        <div class="form-group"><label>Password</label><input type="password" id="claimPass" required placeholder="Tentukan password"></div>
+                        <div class="form-group"><label>Kode Pemulihan (untuk reset password)</label><input type="text" id="claimRecovery" required placeholder="Contoh: nduku-2026-rahasia"></div>
+                        <button type="submit" class="btn-primary">Klaim & Jadikan Admin</button>
+                    </form>
+                </div>
+
+                <!-- VIEW 2: LOGIN (tampil jika owner sudah ada) -->
+                <div id="viewLogin" class="hidden">
+                    <h2>Admin Login</h2>
+                    <div class="auth-note">🛡️ Akun admin sudah diklaim. Hanya pemilik akun yang dapat login.</div>
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group"><label>Username</label><input type="text" id="loginUser" required></div>
+                        <div class="form-group"><label>Password</label><input type="password" id="loginPass" required></div>
+                        <button type="submit" class="btn-primary">Masuk</button>
+                    </form>
+                    <button type="button" class="link-btn" onclick="switchAuthView('reset')">Lupa password?</button>
+                </div>
+
+                <!-- VIEW 3: RESET PASSWORD -->
+                <div id="viewReset" class="hidden">
+                    <h2>Reset Password</h2>
+                    <div class="auth-note">Masukkan kode pemulihan yang Anda buat saat klaim admin.</div>
+                    <form onsubmit="handleReset(event)">
+                        <div class="form-group"><label>Kode Pemulihan</label><input type="text" id="resetRecovery" required></div>
+                        <div class="form-group"><label>Password Baru</label><input type="password" id="resetPass" required></div>
+                        <div class="form-group"><label>Konfirmasi Password Baru</label><input type="password" id="resetPassConfirm" required></div>
+                        <button type="submit" class="btn-primary">Reset Password</button>
+                    </form>
+                    <button type="button" class="link-btn" onclick="switchAuthView('login')">← Kembali ke Login</button>
+                </div>
+            </div>
+
+            <!-- ===== DASHBOARD (SUDAH LOGIN) ===== -->
+            <div id="dashboardSection" class="hidden">
+                <h2>Dashboard Admin</h2>
+                <p style="color:#b0b0b0; text-align:center; margin-bottom:20px;">Selamat datang, <span id="adminUsername" style="color:#fff; font-weight:bold;"></span> 👑</p>
+
+                <div class="storage-warning">
+                    ⚠️ <b>CARA PAKAI GAMBAR:</b> Upload gambar ke <code>assets/image/</code> di GitHub → klik file → tombol <b>"Raw"</b> → copy URL → paste di kolom "Link Gambar" di bawah.
+                </div>
+
+                <form id="addProductForm" onsubmit="handleAddProduct(event)">
+                    <div class="form-group"><label>Nama Produk</label><input type="text" id="prodName" required placeholder="Contoh: Paket Premium"></div>
+                    <div class="form-group"><label>Harga</label><input type="text" id="prodPrice" required placeholder="Contoh: Rp 200.000"></div>
+                    <div class="form-group"><label>Kategori</label><input type="text" id="prodCategory" required placeholder="Basic / Business / Portofolio / Lainnya"></div>
+                    <div class="form-group"><label>Fitur (pisahkan dengan | )</label><input type="text" id="prodFitur" required placeholder="HTML | CSS | JS | PHP"></div>
+                    <div class="form-group"><label>Nomor WhatsApp (opsional)</label><input type="text" id="prodPhone" placeholder="62895417139248"></div>
+                    <div class="form-group"><label>Link Gambar (URL Raw GitHub)</label><input type="text" id="prodImageUrl" required placeholder="https://raw.githubusercontent.com/..."></div>
+                    <button type="submit" class="btn-primary">Tambah Produk</button>
+                </form>
+
+                <div class="product-list-admin">
+                    <h3 style="color:#fff; margin-bottom:15px; font-size:1.1rem;">Daftar Produk Aktif</h3>
+                    <div id="adminProductList"></div>
+                </div>
+                <button class="btn-primary btn-secondary" onclick="handleLogout()">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dialog Hapus Produk -->
+    <div class="c-dialog" id="confirmOverlay" onclick="if(event.target===this)hideConfirm()">
+        <div class="c-box">
+            <div class="c-ring">🗑️</div>
+            <h3 class="c-title">Hapus Produk?</h3>
+            <p class="c-sub">Produk yang akan dihapus:</p>
+            <div class="c-prod" id="confirmProdName">—</div>
+            <p class="c-text">Tindakan ini tidak bisa dibatalkan.</p>
+            <div class="c-btns">
+                <button class="c-btn c-no" onclick="hideConfirm()">Batalkan</button>
+                <button class="c-btn c-yes" id="confirmYes">Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dialog Notifikasi -->
+    <div class="c-dialog" id="alertOverlay" onclick="if(event.target===this)hideAlert()">
+        <div class="c-box">
+            <div class="c-ring blue" id="alertIcon">✅</div>
+            <p class="c-text" id="alertText" style="margin-bottom:0;">Pesan</p>
+            <div class="c-btns" style="margin-top:20px;">
+                <button class="c-btn c-ok" onclick="hideAlert()">Oke</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const DEFAULT_WA = '62895417139248';
+        const STORAGE_KEYS = { OWNER: 'nduku_owner', CURRENT_USER: 'nduku_current_user', PRODUCTS: 'nduku_products' };
+
+        const defaultProducts = [
+            { id: 1, nama: 'Paket Layanan Basic', harga: 'Rp 10.000 - Rp 150.000', kategori: 'Basic', fitur: 'HTML | CSS | JAVASCRIPT | Dll', nomorTelepon: DEFAULT_WA, gambar: 'assets/image/paketbasic.png' },
+            { id: 2, nama: 'Landing Page UMKM || BASIC', harga: 'Rp 10.000 - Rp 85.000', kategori: 'Business', fitur: 'HTML | CSS | JAVASCRIPT | Dll', nomorTelepon: DEFAULT_WA, gambar: 'assets/image/rotislerok.png' },
+            { id: 3, nama: 'Karir Visual || BASIC', harga: 'Rp 50.000 - Rp 120.000', kategori: 'Portofolio', fitur: 'HTML | CSS | JAVASCRIPT | Dll', nomorTelepon: DEFAULT_WA, gambar: 'assets/image/karirvisual.png' }
+        ];
+
+        function getOwner() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.OWNER)); }
+        function setOwner(o) { localStorage.setItem(STORAGE_KEYS.OWNER, JSON.stringify(o)); }
+
+        function init() {
+            if (!localStorage.getItem(STORAGE_KEYS.PRODUCTS)) {
+                localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(defaultProducts));
+            }
+            renderProducts();
+            checkAuth();
+        }
+
+        function getCategoryType(kategori) {
+            const k = kategori.toLowerCase();
+            if (k.includes('basic')) return 'bronze';
+            if (k.includes('business')) return 'business';
+            if (k.includes('portofolio')) return 'portofolio';
+            return 'default';
+        }
+
+        function renderProducts() {
+            const products = JSON.parse(localStorage.getItem(STORAGE_KEYS.PRODUCTS)) || [];
+            const grid = document.getElementById('produkGrid');
+            grid.innerHTML = '';
+            products.forEach(product => {
+                const catType = getCategoryType(product.kategori);
+                const card = document.createElement('div');
+                card.className = 'produk-card';
+                card.onclick = () => openModalById(product.id);
+                card.innerHTML = `
+                    <img src="${product.gambar}" class="card-image" alt="${product.nama}" onerror="this.src='https://via.placeholder.com/500x220/1a1a2e/9b59b6?text=No+Image'">
+                    <div class="card-body">
+                        <div class="card-title">${product.nama}</div>
+                        <span class="badge ${catType}">${product.kategori}</span>
+                        <div class="card-fitur">${product.fitur}</div>
+                        <div class="card-price"><span>Rp</span> ${product.harga.replace('Rp ', '').replace('Rp', '').trim()}</div>
+                    </div>`;
+                grid.appendChild(card);
+            });
+        }
+
+        function openModalById(id) {
+            const product = (JSON.parse(localStorage.getItem(STORAGE_KEYS.PRODUCTS)) || []).find(p => p.id === id);
+            if (!product) return;
+            document.getElementById('modalTitle').textContent = product.nama;
+            document.getElementById('modalPrice').textContent = product.harga;
+            document.getElementById('modalFitur').textContent = product.fitur;
+            document.getElementById('modalImage').src = product.gambar;
+            const catEl = document.getElementById('modalCategory');
+            catEl.textContent = product.kategori;
+            catEl.className = `badge ${getCategoryType(product.kategori)}`;
+            const phone = product.nomorTelepon || DEFAULT_WA;
+            const pesan = `Halo Ndukuh Web Studio, saya ingin memesan:\n\n📦 Produk: ${product.nama}\n🏷️ Kategori: ${product.kategori}\n⚙️ Fitur: ${product.fitur}\n💰 Harga: ${product.harga}\n\nMohon info lebih lanjut. Terima kasih!`;
+            document.getElementById('btnPesan').href = `https://wa.me/${phone}?text=${encodeURIComponent(pesan)}`;
+            document.getElementById('modalOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() { document.getElementById('modalOverlay').classList.remove('active'); document.body.style.overflow = 'auto'; }
+        function closeModalOutside(e) { if (e.target === document.getElementById('modalOverlay')) closeModal(); }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); hideConfirm(); hideAlert(); } });
+
+        function openAdminPanel() { document.getElementById('adminOverlay').classList.add('active'); checkAuth(); }
+        function closeAdminPanel() { document.getElementById('adminOverlay').classList.remove('active'); }
+
+        // ===== AUTH: OWNER-FIRST =====
+        function switchAuthView(view) {
+            ['Claim', 'Login', 'Reset'].forEach(v => document.getElementById('view' + v).classList.add('hidden'));
+            document.getElementById('view' + view.charAt(0).toUpperCase() + view.slice(1)).classList.remove('hidden');
+        }
+
+        function renderAuth() {
+            document.getElementById('authSection').classList.remove('hidden');
+            document.getElementById('dashboardSection').classList.add('hidden');
+            switchAuthView(getOwner() ? 'login' : 'claim');
+        }
+
+        function checkAuth() {
+            const owner = getOwner();
+            const current = localStorage.getItem(STORAGE_KEYS.CURRENT_USER);
+            if (owner && current === owner.username) {
+                document.getElementById('authSection').classList.add('hidden');
+                document.getElementById('dashboardSection').classList.remove('hidden');
+                document.getElementById('adminUsername').textContent = owner.username;
+                renderAdminProductList();
+            } else {
+                renderAuth();
+            }
+        }
+
+        function handleClaim(e) {
+            e.preventDefault();
+            if (getOwner()) { showAlert('Akun admin sudah diklaim sebelumnya!', '🚫'); return; }
+            const username = document.getElementById('claimUser').value.trim();
+            const password = document.getElementById('claimPass').value;
+            const recovery = document.getElementById('claimRecovery').value.trim();
+            setOwner({ username, password, recovery });
+            localStorage.setItem(STORAGE_KEYS.CURRENT_USER, username);
+            showAlert('Selamat! Anda adalah Admin pertama 👑', '✅');
+            checkAuth();
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const owner = getOwner();
+            if (!owner) { renderAuth(); return; }
+            const username = document.getElementById('loginUser').value.trim();
+            const password = document.getElementById('loginPass').value;
+            if (username !== owner.username) { showAlert('Hanya pemilik akun admin yang dapat login.', '🚫'); return; }
+            if (password !== owner.password) { showAlert('Password salah!', '🚫'); return; }
+            localStorage.setItem(STORAGE_KEYS.CURRENT_USER, username);
+            checkAuth();
+        }
+
+        function handleReset(e) {
+            e.preventDefault();
+            const owner = getOwner();
+            if (!owner) { renderAuth(); return; }
+            const recovery = document.getElementById('resetRecovery').value.trim();
+            const newPass = document.getElementById('resetPass').value;
+            const confirmPass = document.getElementById('resetPassConfirm').value;
+            if (recovery !== owner.recovery) { showAlert('Kode pemulihan salah!', '🚫'); return; }
+            if (newPass !== confirmPass) { showAlert('Konfirmasi password tidak cocok!', '🚫'); return; }
+            owner.password = newPass;
+            setOwner(owner);
+            showAlert('Password berhasil diganti. Silakan login.', '✅');
+            switchAuthView('login');
+        }
+
+        function handleLogout() { localStorage.removeItem(STORAGE_KEYS.CURRENT_USER); checkAuth(); }
+
+        // ===== PRODUK (ADMIN) =====
+        function handleAddProduct(e) {
+            e.preventDefault();
+            const products = JSON.parse(localStorage.getItem(STORAGE_KEYS.PRODUCTS)) || [];
+            products.push({
+                id: Date.now(),
+                nama: document.getElementById('prodName').value,
+                harga: document.getElementById('prodPrice').value,
+                kategori: document.getElementById('prodCategory').value,
+                fitur: document.getElementById('prodFitur').value,
+                nomorTelepon: document.getElementById('prodPhone').value || DEFAULT_WA,
+                gambar: document.getElementById('prodImageUrl').value || 'https://via.placeholder.com/500x220/1a1a2e/9b59b6?text=No+Image'
+            });
+            localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
+            showAlert('Produk berhasil ditambahkan!', '✅');
+            e.target.reset();
+            renderProducts();
+            renderAdminProductList();
+        }
+
+        function renderAdminProductList() {
+            const products = JSON.parse(localStorage.getItem(STORAGE_KEYS.PRODUCTS)) || [];
+            const list = document.getElementById('adminProductList');
+            list.innerHTML = '';
+            if (products.length === 0) { list.innerHTML = '<p style="color:#b0b0b0; text-align:center;">Belum ada produk.</p>'; return; }
+            products.forEach(product => {
+                const item = document.createElement('div');
+                item.className = 'product-item-admin';
+                item.innerHTML = `
+                    <img src="${product.gambar}" alt="${product.nama}" onerror="this.src='https://via.placeholder.com/50/1a1a2e/9b59b6?text=IMG'">
+                    <div class="product-info-admin"><h4>${product.nama}</h4><p>${product.kategori} | ${product.harga}</p></div>
+                    <button class="btn-delete" onclick="deleteProduct(${product.id})">Hapus</button>`;
+                list.appendChild(item);
+            });
+        }
+
+        function deleteProduct(id) {
+            const p = (JSON.parse(localStorage.getItem(STORAGE_KEYS.PRODUCTS)) || []).find(x => x.id === id);
+            if (!p) return;
+            showDeleteConfirm(p.nama, () => {
+                let products = JSON.parse(localStorage.getItem(STORAGE_KEYS.PRODUCTS)) || [];
+                products = products.filter(x => x.id !== id);
+                localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
+                renderProducts();
+                renderAdminProductList();
+                showAlert('Produk telah dihapus!', '🗑️');
+            });
+        }
+
+        // ===== DIALOG KUSTOM =====
+        function showDeleteConfirm(prodName, onYes) {
+            document.getElementById('confirmProdName').textContent = prodName;
+            document.getElementById('confirmOverlay').classList.add('active');
+            document.getElementById('confirmYes').onclick = () => { hideConfirm(); onYes(); };
+        }
+        function hideConfirm() { document.getElementById('confirmOverlay').classList.remove('active'); }
+        function showAlert(message, icon) {
+            document.getElementById('alertText').textContent = message;
+            document.getElementById('alertIcon').textContent = icon || '✅';
+            document.getElementById('alertOverlay').classList.add('active');
+        }
+        function hideAlert() { document.getElementById('alertOverlay').classList.remove('active'); }
+
+        init();
+    </script>
+</body>
+</html>
