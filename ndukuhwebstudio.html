@@ -7,7 +7,6 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html, body { overflow-x: hidden; width: 100%; }
-
         header { background: linear-gradient(135deg, #000000, #b140e9); padding: 12px 30px 12px 25px; margin: -20px -20px 0; border-bottom: 3px solid #b026ff; border-radius: 0 0 14px 14px; box-shadow: 0 0 12px #b026ff, 0 0 28px rgba(176, 38, 255, 0.6), inset 0 0 18px rgba(176, 38, 255, 0.3); position: relative; }
         @font-face { font-family: 'Playfair Lokal', serif; src: url('PlayfairDisplay-Italic-VariableFont_wght.ttf'); }
         @font-face { font-family: 'Instrumen Lokal', serif; src: url('assets/fontstyle/InstrumentSerif-Italic.ttf'); }
@@ -15,13 +14,10 @@
         @font-face { font-family: 'Cinzel'; src: url('assets/fontstyle/Cinzel-VariableFont.ttf'); }
         .header-title { color: #fff; font-weight: bold; font-family: 'Playfair Lokal', serif; font-size: 20px; text-align: left; padding: 4px 8px; text-shadow: 0 0 5px #b026ff, 0 0 10px #b026ff, 0 0 20px #b026ff, 0 0 40px #9246f0, 0 0 80px #9246f0; }
         .header-subtitle { color: #fff; font-weight: bold; font-family: 'Instrumen Lokal', serif; font-style: italic; font-size: 15px; text-align: left; padding: 2px 8px; text-shadow: 0 0 5px #b026ff, 0 0 10px #b026ff, 0 0 20px #b026ff, 0 0 40px #9246f0, 0 0 80px #9246f0; }
-
         body { background-image: url('assets/image/ndukuhtech.png'); background-size: cover; background-position: center; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; min-height: 100vh; padding: 20px; background-attachment: fixed; background-color: #0a0a0a; }
-
         .btn-whatsapp { display: flex; align-items: center; justify-content: center; gap: 12px; background: linear-gradient(135deg, #25d366, #128c7e); color: #fff; font-size: 1.2rem; font-weight: 700; padding: 16px 30px; border: none; border-radius: 50px; cursor: pointer; width: 80%; max-width: 500px; margin: 20px auto 40px; text-decoration: none; box-shadow: 0 0 30px rgba(37, 211, 102, 0.4); transition: all 0.3s ease; }
         .btn-whatsapp:hover { transform: scale(1.05); box-shadow: 0 0 50px rgba(37, 211, 102, 0.6); }
         .btn-whatsapp .icon { width: 28px; height: 28px; object-fit: contain; filter: brightness(0) invert(1); }
-
         .produk-grid { display: grid; grid-template-columns: 1fr; gap: 20px; max-width: 500px; margin: 0 auto; }
         .produk-card { background: linear-gradient(135deg, #b023d1, #000000); border-radius: 16px; overflow: hidden; cursor: pointer; transition: all 0.3s ease; border: 2px solid #9b59b6; box-shadow: 0 0 15px rgba(155, 89, 182, 0.25); }
         .produk-card:hover { transform: translateY(-6px); border-color: #b026ff; box-shadow: 0 0 20px rgba(155, 89, 182, 0.4), 0 0 40px rgba(176, 38, 255, 0.2); }
@@ -37,7 +33,7 @@
         .produk-card .card-fitur { font-size: 11px; font-weight: 800; color: #c8c8c8; margin-bottom: 6px; letter-spacing: 0.5px; }
         .produk-card .card-price { font-size: 1.25rem; font-family: 'Cinzel'; font-weight: 800; color: #fff; }
         .produk-card .card-price span { font-size: 0.9rem; font-weight: 600; }
-
+        .loading-text { text-align:center; color:#b0b0b0; padding:40px 0; font-size:1rem; }
         .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.75); z-index: 1000; justify-content: center; align-items: center; backdrop-filter: blur(5px); padding: 15px; }
         .modal-overlay.active { display: flex; animation: fadeIn 0.3s ease; }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -53,7 +49,6 @@
         .modal-content .btn-batal { display: inline-block; background: #000; color: #fff; font-size: 0.95rem; font-weight: 700; padding: 10px 22px; border: 2px solid #9b59b6; border-radius: 50px; cursor: pointer; text-decoration: none; transition: all 0.3s ease; flex: 1; max-width: 140px; text-align: center; }
         .modal-content .btn-batal:hover { background: #9b59b6; transform: scale(1.05); }
         .modal-content .btn-close { position: absolute; top: 10px; right: 14px; background: none; border: none; color: #fff; font-size: 1.6rem; cursor: pointer; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; }
-
         .admin-fab { position: fixed; bottom: 20px; right: 20px; background: #1a1a2e; border: 2px solid #9b59b6; color: #fff; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 0 15px rgba(155, 89, 182, 0.5); z-index: 900; font-size: 1.5rem; transition: all 0.3s ease; }
         .admin-fab:hover { transform: scale(1.1); background: #9b59b6; }
         .admin-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(8px); padding: 20px; }
@@ -67,6 +62,7 @@
         .form-group input:focus { outline: none; border-color: #b026ff; box-shadow: 0 0 10px rgba(176, 38, 255, 0.3); }
         .btn-primary { width: 100%; padding: 12px; background: linear-gradient(135deg, #9b59b6, #b026ff); color: #fff; border: none; border-radius: 8px; font-weight: bold; font-size: 1rem; cursor: pointer; transition: all 0.3s; }
         .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 20px rgba(155, 89, 182, 0.6); }
+        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
         .btn-secondary { background: #333; margin-top: 10px; }
         .link-btn { background: none; border: none; color: #b026ff; font-size: 0.85rem; cursor: pointer; margin-top: 12px; text-decoration: underline; display: block; width: 100%; text-align: center; }
         .link-btn:hover { color: #d8b4fe; }
@@ -78,9 +74,12 @@
         .product-info-admin p { font-size: 0.8rem; color: #b0b0b0; }
         .btn-delete { background: #e74c3c; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; }
         .hidden { display: none !important; }
-        .storage-warning { background: rgba(231, 76, 60, 0.2); border: 1px solid #e74c3c; color: #ff9999; padding: 10px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 15px; text-align: center; }
-
-        /* ===== DIALOG KUSTOM (DELETE & ALERT) ===== */
+        .storage-warning { background: rgba(52, 152, 219, 0.15); border: 1px solid #3498db; color: #a9d4f5; padding: 10px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 15px; text-align: center; }
+        .upload-preview { width: 100%; max-height: 180px; object-fit: cover; border-radius: 8px; margin-top: 10px; border: 1px dashed #9b59b6; display: none; }
+        .upload-preview.active { display: block; }
+        .upload-progress { width: 100%; height: 6px; background: #0a0a0a; border-radius: 3px; margin-top: 8px; overflow: hidden; display: none; }
+        .upload-progress.active { display: block; }
+        .upload-progress-bar { height: 100%; background: linear-gradient(90deg, #9b59b6, #b026ff); width: 0%; transition: width 0.3s; }
         .c-dialog { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.82); backdrop-filter: blur(6px); z-index: 3000; justify-content: center; align-items: center; padding: 20px; }
         .c-dialog.active { display: flex; animation: fadeIn 0.25s ease; }
         .c-box { background: #1a1a2e; border: 2px solid #9b59b6; border-radius: 20px; padding: 26px 22px; max-width: 360px; width: 100%; text-align: center; box-shadow: 0 0 35px rgba(155,89,182,0.5); animation: slideUp 0.3s ease; }
@@ -99,7 +98,6 @@
         .c-no:hover { background: #9b59b6; transform: scale(1.05); }
         .c-ok { background: linear-gradient(135deg,#9b59b6,#b026ff); border-color:#9b59b6; color:#fff; }
         .c-ok:hover { transform: scale(1.05); box-shadow: 0 0 18px rgba(155,89,182,0.6); }
-
         @media (max-width: 600px) {
             .produk-grid { gap: 16px; max-width: 100%; }
             .produk-card .card-image { height: 190px; }
@@ -124,7 +122,9 @@
         Whatsapp
     </a>
 
-    <div class="produk-grid" id="produkGrid"></div>
+    <div class="produk-grid" id="produkGrid">
+        <p class="loading-text">⏳ Memuat produk...</p>
+    </div>
 
     <div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
         <div class="modal-content">
@@ -147,63 +147,54 @@
         <div class="admin-panel">
             <button class="btn-close" onclick="closeAdminPanel()" style="position:absolute; top:10px; right:14px;">&times;</button>
 
-            <!-- ===== AREA AUTH (BELUM LOGIN) ===== -->
             <div id="authSection">
-                <!-- VIEW 1: KLAIM ADMIN PERTAMA (tampil jika belum ada owner) -->
-                <div id="viewClaim">
-                    <h2>Klaim Admin</h2>
-                    <div class="auth-note">🔒 Hanya <b>orang pertama</b> yang mengisi form ini yang menjadi Admin tetap. Setelah diklaim, tidak ada orang lain yang bisa login admin di perangkat ini.</div>
-                    <form onsubmit="handleClaim(event)">
-                        <div class="form-group"><label>Username Admin</label><input type="text" id="claimUser" required placeholder="Tentukan username Anda"></div>
-                        <div class="form-group"><label>Password</label><input type="password" id="claimPass" required placeholder="Tentukan password"></div>
-                        <div class="form-group"><label>Kode Pemulihan (untuk reset password)</label><input type="text" id="claimRecovery" required placeholder="Contoh: nduku-2026-rahasia"></div>
-                        <button type="submit" class="btn-primary">Klaim & Jadikan Admin</button>
-                    </form>
-                </div>
-
-                <!-- VIEW 2: LOGIN (tampil jika owner sudah ada) -->
-                <div id="viewLogin" class="hidden">
+                <div id="viewLogin">
                     <h2>Admin Login</h2>
-                    <div class="auth-note">🛡️ Akun admin sudah diklaim. Hanya pemilik akun yang dapat login.</div>
+                    <div class="auth-note">🛡️ Hanya akun admin resmi yang dapat mengakses panel ini.</div>
                     <form onsubmit="handleLogin(event)">
-                        <div class="form-group"><label>Username</label><input type="text" id="loginUser" required></div>
+                        <div class="form-group"><label>Email Admin</label><input type="email" id="loginEmail" required></div>
                         <div class="form-group"><label>Password</label><input type="password" id="loginPass" required></div>
-                        <button type="submit" class="btn-primary">Masuk</button>
+                        <button type="submit" class="btn-primary" id="loginBtn">Masuk</button>
                     </form>
-                    <button type="button" class="link-btn" onclick="switchAuthView('reset')">Lupa password?</button>
+                    <button type="button" class="link-btn" onclick="switchAuthView('register')">Belum punya akun? Daftar</button>
                 </div>
 
-                <!-- VIEW 3: RESET PASSWORD -->
-                <div id="viewReset" class="hidden">
-                    <h2>Reset Password</h2>
-                    <div class="auth-note">Masukkan kode pemulihan yang Anda buat saat klaim admin.</div>
-                    <form onsubmit="handleReset(event)">
-                        <div class="form-group"><label>Kode Pemulihan</label><input type="text" id="resetRecovery" required></div>
-                        <div class="form-group"><label>Password Baru</label><input type="password" id="resetPass" required></div>
-                        <div class="form-group"><label>Konfirmasi Password Baru</label><input type="password" id="resetPassConfirm" required></div>
-                        <button type="submit" class="btn-primary">Reset Password</button>
+                <div id="viewRegister" class="hidden">
+                    <h2>Daftar Akun</h2>
+                    <div class="auth-note">⚠️ Hanya email admin resmi yang dapat mendaftar. Email lain akan ditolak.</div>
+                    <form onsubmit="handleRegister(event)">
+                        <div class="form-group"><label>Email</label><input type="email" id="regEmail" required></div>
+                        <div class="form-group"><label>Password (min. 6 karakter)</label><input type="password" id="regPass" required minlength="6"></div>
+                        <div class="form-group"><label>Konfirmasi Password</label><input type="password" id="regPassConfirm" required minlength="6"></div>
+                        <button type="submit" class="btn-primary" id="regBtn">Daftar</button>
                     </form>
                     <button type="button" class="link-btn" onclick="switchAuthView('login')">← Kembali ke Login</button>
                 </div>
             </div>
 
-            <!-- ===== DASHBOARD (SUDAH LOGIN) ===== -->
             <div id="dashboardSection" class="hidden">
                 <h2>Dashboard Admin</h2>
-                <p style="color:#b0b0b0; text-align:center; margin-bottom:20px;">Selamat datang, <span id="adminUsername" style="color:#fff; font-weight:bold;"></span> 👑</p>
+                <p style="color:#b0b0b0; text-align:center; margin-bottom:20px;">Selamat datang, <span id="adminEmail" style="color:#fff; font-weight:bold; word-break:break-all;"></span> 👑</p>
 
                 <div class="storage-warning">
-                    ⚠️ <b>CARA PAKAI GAMBAR:</b> Upload gambar ke <code>assets/image/</code> di GitHub → klik file → tombol <b>"Raw"</b> → copy URL → paste di kolom "Link Gambar" di bawah.
+                    ☁️ <b>Cloud Mode Aktif</b><br>
+                    Produk tersimpan di Firebase, gambar di Cloudinary. Semua pengunjung melihat produk yang Anda tambah.
                 </div>
 
                 <form id="addProductForm" onsubmit="handleAddProduct(event)">
                     <div class="form-group"><label>Nama Produk</label><input type="text" id="prodName" required placeholder="Contoh: Paket Premium"></div>
-                    <div class="form-group"><label>Harga</label><input type="text" id="prodPrice" required placeholder="Contoh: Rp 200.000"></div>
+                    <div class="form-group"><label>Harga</label><input type="text" id="prodPrice" required placeholder="Contoh: Rp 200.000 - Rp 500.000"></div>
                     <div class="form-group"><label>Kategori</label><input type="text" id="prodCategory" required placeholder="Basic / Business / Portofolio / Lainnya"></div>
-                    <div class="form-group"><label>Fitur (pisahkan dengan | )</label><input type="text" id="prodFitur" required placeholder="HTML | CSS | JS | PHP"></div>
+                    <div class="form-group"><label>Fitur (pisahkan dengan | )</label><input type="text" id="prodFitur" required placeholder="HTML | CSS | JS | PHP | MySQL"></div>
                     <div class="form-group"><label>Nomor WhatsApp (opsional)</label><input type="text" id="prodPhone" placeholder="62895417139248"></div>
-                    <div class="form-group"><label>Link Gambar (URL Raw GitHub)</label><input type="text" id="prodImageUrl" required placeholder="https://raw.githubusercontent.com/..."></div>
-                    <button type="submit" class="btn-primary">Tambah Produk</button>
+                    <div class="form-group">
+                        <label>📷 Upload Gambar (dari galeri/file manager)</label>
+                        <input type="file" id="prodImageFile" accept="image/*" required onchange="handleImagePreview(this)">
+                        <img id="imagePreview" class="upload-preview" alt="Preview">
+                        <div class="upload-progress" id="uploadProgress"><div class="upload-progress-bar" id="uploadProgressBar"></div></div>
+                        <p style="color:#b0b0b0; font-size:0.75rem; margin-top:6px;">Maksimal 2MB. Format: JPG, PNG, WebP</p>
+                    </div>
+                    <button type="submit" class="btn-primary" id="submitBtn">Tambah Produk</button>
                 </form>
 
                 <div class="product-list-admin">
@@ -215,7 +206,6 @@
         </div>
     </div>
 
-    <!-- Dialog Hapus Produk -->
     <div class="c-dialog" id="confirmOverlay" onclick="if(event.target===this)hideConfirm()">
         <div class="c-box">
             <div class="c-ring">🗑️</div>
@@ -230,7 +220,6 @@
         </div>
     </div>
 
-    <!-- Dialog Notifikasi -->
     <div class="c-dialog" id="alertOverlay" onclick="if(event.target===this)hideAlert()">
         <div class="c-box">
             <div class="c-ring blue" id="alertIcon">✅</div>
@@ -241,26 +230,206 @@
         </div>
     </div>
 
-    <script>
-        const DEFAULT_WA = '62895417139248';
-        const STORAGE_KEYS = { OWNER: 'nduku_owner', CURRENT_USER: 'nduku_current_user', PRODUCTS: 'nduku_products' };
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        const defaultProducts = [
-            { id: 1, nama: 'Paket Layanan Basic', harga: 'Rp 10.000 - Rp 150.000', kategori: 'Basic', fitur: 'HTML | CSS | JAVASCRIPT | Dll', nomorTelepon: DEFAULT_WA, gambar: 'assets/image/paketbasic.png' },
-            { id: 2, nama: 'Landing Page UMKM || BASIC', harga: 'Rp 10.000 - Rp 85.000', kategori: 'Business', fitur: 'HTML | CSS | JAVASCRIPT | Dll', nomorTelepon: DEFAULT_WA, gambar: 'assets/image/rotislerok.png' },
-            { id: 3, nama: 'Karir Visual || BASIC', harga: 'Rp 50.000 - Rp 120.000', kategori: 'Portofolio', fitur: 'HTML | CSS | JAVASCRIPT | Dll', nomorTelepon: DEFAULT_WA, gambar: 'assets/image/karirvisual.png' }
-        ];
+        // ===== FIREBASE CONFIG (Sudah diisi otomatis) =====
+        const firebaseConfig = {
+            apiKey: "AIzaSyBfZ5WMiu0q0pIWYCoATL0uh554N4GJsb8",
+            authDomain: "ndukuh-web-studio.firebaseapp.com",
+            projectId: "ndukuh-web-studio",
+            storageBucket: "ndukuh-web-studio.firebasestorage.app",
+            messagingSenderId: "681818650662",
+            appId: "1:681818650662:web:7331fc26bdc35fdec04ee7",
+            measurementId: "G-3R9R266SN7"
+        };
 
-        function getOwner() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.OWNER)); }
-        function setOwner(o) { localStorage.setItem(STORAGE_KEYS.OWNER, JSON.stringify(o)); }
+        // ===== ADMIN EMAIL (Email Anda) =====
+        const ADMIN_EMAIL = "rezkyamirul2012@gmail.com";
 
-        function init() {
-            if (!localStorage.getItem(STORAGE_KEYS.PRODUCTS)) {
-                localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(defaultProducts));
+        // ===== CLOUDINARY =====
+        const CLOUDINARY_CLOUD = "sf8gsbwl";
+        const CLOUDINARY_PRESET = "ndukuh";
+        const DEFAULT_WA = "62895417139248";
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let currentUser = null;
+        let currentImageFile = null;
+
+        onAuthStateChanged(auth, (user) => {
+            if (user && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+                currentUser = user;
+                showDashboard();
+            } else {
+                currentUser = null;
+                showAuth();
             }
-            renderProducts();
-            checkAuth();
+        });
+
+        window.switchAuthView = function(view) {
+            document.getElementById('viewLogin').classList.add('hidden');
+            document.getElementById('viewRegister').classList.add('hidden');
+            document.getElementById('view' + view.charAt(0).toUpperCase() + view.slice(1)).classList.remove('hidden');
+        };
+
+        window.handleRegister = async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('regEmail').value.trim();
+            const pass = document.getElementById('regPass').value;
+            const passConfirm = document.getElementById('regPassConfirm').value;
+            if (pass !== passConfirm) { showAlert('Password tidak cocok!', '🚫'); return; }
+            if (email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) { showAlert('Hanya email admin resmi yang dapat mendaftar.', '🚫'); return; }
+            const btn = document.getElementById('regBtn');
+            btn.disabled = true; btn.textContent = 'Mendaftar...';
+            try {
+                await createUserWithEmailAndPassword(auth, email, pass);
+                showAlert('Akun admin berhasil dibuat! 👑', '✅');
+            } catch (error) {
+                let msg = 'Terjadi kesalahan.';
+                if (error.code === 'auth/email-already-in-use') msg = 'Email sudah terdaftar.';
+                else if (error.code === 'auth/weak-password') msg = 'Password terlalu lemah (min. 6 karakter).';
+                else if (error.code === 'auth/invalid-email') msg = 'Format email tidak valid.';
+                showAlert(msg, '🚫');
+            } finally { btn.disabled = false; btn.textContent = 'Daftar'; }
+        };
+
+        window.handleLogin = async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const pass = document.getElementById('loginPass').value;
+            const btn = document.getElementById('loginBtn');
+            btn.disabled = true; btn.textContent = 'Memproses...';
+            try { await signInWithEmailAndPassword(auth, email, pass); }
+            catch (error) {
+                let msg = 'Email atau password salah.';
+                if (error.code === 'auth/user-not-found') msg = 'Akun tidak ditemukan.';
+                else if (error.code === 'auth/wrong-password') msg = 'Password salah.';
+                else if (error.code === 'auth/too-many-requests') msg = 'Terlalu banyak percobaan. Coba lagi nanti.';
+                showAlert(msg, '🚫');
+            } finally { btn.disabled = false; btn.textContent = 'Masuk'; }
+        };
+
+        window.handleLogout = async function() { await signOut(auth); showAlert('Berhasil logout.', '👋'); };
+
+        function showAuth() { document.getElementById('authSection').classList.remove('hidden'); document.getElementById('dashboardSection').classList.add('hidden'); }
+        function showDashboard() { document.getElementById('authSection').classList.add('hidden'); document.getElementById('dashboardSection').classList.remove('hidden'); document.getElementById('adminEmail').textContent = currentUser.email; renderAdminProductList(); }
+
+        // ===== UPLOAD KE CLOUDINARY =====
+        function uploadToCloudinary(file, onProgress) {
+            return new Promise((resolve, reject) => {
+                const fd = new FormData();
+                fd.append('file', file);
+                fd.append('upload_preset', CLOUDINARY_PRESET);
+                const xhr = new XMLHttpRequest();
+                xhr.open('POST', `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`);
+                xhr.upload.onprogress = (ev) => { if (ev.lengthComputable) onProgress((ev.loaded / ev.total) * 100); };
+                xhr.onload = () => { try { resolve(JSON.parse(xhr.responseText)); } catch (err) { reject(err); } };
+                xhr.onerror = () => reject(new Error('Gagal upload gambar.'));
+                xhr.send(fd);
+            });
         }
+
+        window.handleAddProduct = async function(e) {
+            e.preventDefault();
+            if (!currentImageFile) { showAlert('Pilih gambar terlebih dahulu!', '🚫'); return; }
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true; btn.textContent = 'Mengupload...';
+            const progressEl = document.getElementById('uploadProgress');
+            const progressBar = document.getElementById('uploadProgressBar');
+            progressEl.classList.add('active');
+            try {
+                const data = await uploadToCloudinary(currentImageFile, (pct) => {
+                    progressBar.style.width = pct + '%';
+                    btn.textContent = `Mengupload... ${Math.round(pct)}%`;
+                });
+                if (!data.secure_url) throw new Error('Cloudinary tidak mengembalikan URL.');
+                await addDoc(collection(db, 'products'), {
+                    nama: document.getElementById('prodName').value,
+                    harga: document.getElementById('prodPrice').value,
+                    kategori: document.getElementById('prodCategory').value,
+                    fitur: document.getElementById('prodFitur').value,
+                    nomorTelepon: document.getElementById('prodPhone').value || DEFAULT_WA,
+                    gambar: data.secure_url,
+                    createdAt: Date.now()
+                });
+                showAlert('Produk berhasil ditambahkan ke cloud! ☁️', '✅');
+                document.getElementById('addProductForm').reset();
+                document.getElementById('imagePreview').classList.remove('active');
+                currentImageFile = null; progressBar.style.width = '0%'; progressEl.classList.remove('active');
+                renderAdminProductList(); loadProducts();
+            } catch (error) {
+                console.error(error); showAlert('Gagal: ' + error.message, '🚫');
+            } finally { btn.disabled = false; btn.textContent = 'Tambah Produk'; }
+        };
+
+        window.handleImagePreview = function(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                if (file.size > 2 * 1024 * 1024) { showAlert('Ukuran file maksimal 2MB!', '🚫'); input.value = ''; return; }
+                currentImageFile = file;
+                const reader = new FileReader();
+                reader.onload = (ev) => { const p = document.getElementById('imagePreview'); p.src = ev.target.result; p.classList.add('active'); };
+                reader.readAsDataURL(file);
+            }
+        };
+
+        async function loadProducts() {
+            const grid = document.getElementById('produkGrid');
+            try {
+                const q = query(collection(db, 'products'), orderBy('createdAt', 'desc'));
+                const snapshot = await getDocs(q);
+                if (snapshot.empty) { grid.innerHTML = '<p class="loading-text">Belum ada produk. Login admin untuk menambah produk pertama!</p>'; return; }
+                grid.innerHTML = '';
+                snapshot.forEach(ds => {
+                    const p = ds.data(); const catType = getCategoryType(p.kategori);
+                    const card = document.createElement('div'); card.className = 'produk-card'; card.onclick = () => openModalById(p);
+                    card.innerHTML = `
+                        <img src="${p.gambar}" class="card-image" alt="${p.nama}" onerror="this.src='https://via.placeholder.com/500x220/1a1a2e/9b59b6?text=No+Image'">
+                        <div class="card-body">
+                            <div class="card-title">${p.nama}</div>
+                            <span class="badge ${catType}">${p.kategori}</span>
+                            <div class="card-fitur">${p.fitur}</div>
+                            <div class="card-price"><span>Rp</span> ${p.harga.replace('Rp ', '').replace('Rp', '').trim()}</div>
+                        </div>`;
+                    grid.appendChild(card);
+                });
+            } catch (error) { console.error(error); grid.innerHTML = '<p class="loading-text">⚠️ Gagal memuat produk. Cek konfigurasi Firebase.</p>'; }
+        }
+
+        async function renderAdminProductList() {
+            const list = document.getElementById('adminProductList');
+            list.innerHTML = '<p class="loading-text" style="padding:20px 0;">Memuat...</p>';
+            try {
+                const q = query(collection(db, 'products'), orderBy('createdAt', 'desc'));
+                const snapshot = await getDocs(q);
+                if (snapshot.empty) { list.innerHTML = '<p style="color:#b0b0b0; text-align:center;">Belum ada produk.</p>'; return; }
+                list.innerHTML = '';
+                snapshot.forEach(ds => {
+                    const p = ds.data();
+                    const item = document.createElement('div'); item.className = 'product-item-admin';
+                    item.innerHTML = `
+                        <img src="${p.gambar}" alt="${p.nama}" onerror="this.src='https://via.placeholder.com/50/1a1a2e/9b59b6?text=IMG'">
+                        <div class="product-info-admin"><h4>${p.nama}</h4><p>${p.kategori} | ${p.harga}</p></div>
+                        <button class="btn-delete" onclick="deleteProduct('${ds.id}', '${p.nama.replace(/'/g, "\\'")}')">Hapus</button>`;
+                    list.appendChild(item);
+                });
+            } catch (error) { console.error(error); list.innerHTML = '<p style="color:#e74c3c; text-align:center;">Gagal memuat daftar produk.</p>'; }
+        }
+
+        window.deleteProduct = function(docId, prodName) {
+            showDeleteConfirm(prodName, async () => {
+                try {
+                    await deleteDoc(doc(db, 'products', docId));
+                    showAlert('Produk dihapus dari cloud!', '🗑️');
+                    renderAdminProductList(); loadProducts();
+                } catch (error) { showAlert('Gagal menghapus: ' + error.message, '🚫'); }
+            });
+        };
 
         function getCategoryType(kategori) {
             const k = kategori.toLowerCase();
@@ -270,181 +439,31 @@
             return 'default';
         }
 
-        function renderProducts() {
-            const products = JSON.parse(localStorage.getItem(STORAGE_KEYS.PRODUCTS)) || [];
-            const grid = document.getElementById('produkGrid');
-            grid.innerHTML = '';
-            products.forEach(product => {
-                const catType = getCategoryType(product.kategori);
-                const card = document.createElement('div');
-                card.className = 'produk-card';
-                card.onclick = () => openModalById(product.id);
-                card.innerHTML = `
-                    <img src="${product.gambar}" class="card-image" alt="${product.nama}" onerror="this.src='https://via.placeholder.com/500x220/1a1a2e/9b59b6?text=No+Image'">
-                    <div class="card-body">
-                        <div class="card-title">${product.nama}</div>
-                        <span class="badge ${catType}">${product.kategori}</span>
-                        <div class="card-fitur">${product.fitur}</div>
-                        <div class="card-price"><span>Rp</span> ${product.harga.replace('Rp ', '').replace('Rp', '').trim()}</div>
-                    </div>`;
-                grid.appendChild(card);
-            });
-        }
-
-        function openModalById(id) {
-            const product = (JSON.parse(localStorage.getItem(STORAGE_KEYS.PRODUCTS)) || []).find(p => p.id === id);
-            if (!product) return;
-            document.getElementById('modalTitle').textContent = product.nama;
-            document.getElementById('modalPrice').textContent = product.harga;
-            document.getElementById('modalFitur').textContent = product.fitur;
-            document.getElementById('modalImage').src = product.gambar;
+        function openModalById(p) {
+            document.getElementById('modalTitle').textContent = p.nama;
+            document.getElementById('modalPrice').textContent = p.harga;
+            document.getElementById('modalFitur').textContent = p.fitur;
+            document.getElementById('modalImage').src = p.gambar;
             const catEl = document.getElementById('modalCategory');
-            catEl.textContent = product.kategori;
-            catEl.className = `badge ${getCategoryType(product.kategori)}`;
-            const phone = product.nomorTelepon || DEFAULT_WA;
-            const pesan = `Halo Ndukuh Web Studio, saya ingin memesan:\n\n📦 Produk: ${product.nama}\n🏷️ Kategori: ${product.kategori}\n⚙️ Fitur: ${product.fitur}\n💰 Harga: ${product.harga}\n\nMohon info lebih lanjut. Terima kasih!`;
+            catEl.textContent = p.kategori; catEl.className = `badge ${getCategoryType(p.kategori)}`;
+            const phone = p.nomorTelepon || DEFAULT_WA;
+            const pesan = `Halo Ndukuh Web Studio, saya ingin memesan:\n\n📦 Produk: ${p.nama}\n🏷️ Kategori: ${p.kategori}\n⚙️ Fitur: ${p.fitur}\n💰 Harga: ${p.harga}\n\nMohon info lebih lanjut. Terima kasih!`;
             document.getElementById('btnPesan').href = `https://wa.me/${phone}?text=${encodeURIComponent(pesan)}`;
-            document.getElementById('modalOverlay').classList.add('active');
-            document.body.style.overflow = 'hidden';
+            document.getElementById('modalOverlay').classList.add('active'); document.body.style.overflow = 'hidden';
         }
 
-        function closeModal() { document.getElementById('modalOverlay').classList.remove('active'); document.body.style.overflow = 'auto'; }
-        function closeModalOutside(e) { if (e.target === document.getElementById('modalOverlay')) closeModal(); }
+        window.closeModal = function() { document.getElementById('modalOverlay').classList.remove('active'); document.body.style.overflow = 'auto'; };
+        window.closeModalOutside = function(e) { if (e.target === document.getElementById('modalOverlay')) closeModal(); };
+        window.openAdminPanel = function() { document.getElementById('adminOverlay').classList.add('active'); };
+        window.closeAdminPanel = function() { document.getElementById('adminOverlay').classList.remove('active'); };
+
+        function showDeleteConfirm(prodName, onYes) { document.getElementById('confirmProdName').textContent = prodName; document.getElementById('confirmOverlay').classList.add('active'); document.getElementById('confirmYes').onclick = () => { hideConfirm(); onYes(); }; }
+        window.hideConfirm = function() { document.getElementById('confirmOverlay').classList.remove('active'); };
+        function showAlert(message, icon) { document.getElementById('alertText').textContent = message; document.getElementById('alertIcon').textContent = icon || '✅'; document.getElementById('alertOverlay').classList.add('active'); }
+        window.hideAlert = function() { document.getElementById('alertOverlay').classList.remove('active'); };
         document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); hideConfirm(); hideAlert(); } });
 
-        function openAdminPanel() { document.getElementById('adminOverlay').classList.add('active'); checkAuth(); }
-        function closeAdminPanel() { document.getElementById('adminOverlay').classList.remove('active'); }
-
-        // ===== AUTH: OWNER-FIRST =====
-        function switchAuthView(view) {
-            ['Claim', 'Login', 'Reset'].forEach(v => document.getElementById('view' + v).classList.add('hidden'));
-            document.getElementById('view' + view.charAt(0).toUpperCase() + view.slice(1)).classList.remove('hidden');
-        }
-
-        function renderAuth() {
-            document.getElementById('authSection').classList.remove('hidden');
-            document.getElementById('dashboardSection').classList.add('hidden');
-            switchAuthView(getOwner() ? 'login' : 'claim');
-        }
-
-        function checkAuth() {
-            const owner = getOwner();
-            const current = localStorage.getItem(STORAGE_KEYS.CURRENT_USER);
-            if (owner && current === owner.username) {
-                document.getElementById('authSection').classList.add('hidden');
-                document.getElementById('dashboardSection').classList.remove('hidden');
-                document.getElementById('adminUsername').textContent = owner.username;
-                renderAdminProductList();
-            } else {
-                renderAuth();
-            }
-        }
-
-        function handleClaim(e) {
-            e.preventDefault();
-            if (getOwner()) { showAlert('Akun admin sudah diklaim sebelumnya!', '🚫'); return; }
-            const username = document.getElementById('claimUser').value.trim();
-            const password = document.getElementById('claimPass').value;
-            const recovery = document.getElementById('claimRecovery').value.trim();
-            setOwner({ username, password, recovery });
-            localStorage.setItem(STORAGE_KEYS.CURRENT_USER, username);
-            showAlert('Selamat! Anda adalah Admin pertama 👑', '✅');
-            checkAuth();
-        }
-
-        function handleLogin(e) {
-            e.preventDefault();
-            const owner = getOwner();
-            if (!owner) { renderAuth(); return; }
-            const username = document.getElementById('loginUser').value.trim();
-            const password = document.getElementById('loginPass').value;
-            if (username !== owner.username) { showAlert('Hanya pemilik akun admin yang dapat login.', '🚫'); return; }
-            if (password !== owner.password) { showAlert('Password salah!', '🚫'); return; }
-            localStorage.setItem(STORAGE_KEYS.CURRENT_USER, username);
-            checkAuth();
-        }
-
-        function handleReset(e) {
-            e.preventDefault();
-            const owner = getOwner();
-            if (!owner) { renderAuth(); return; }
-            const recovery = document.getElementById('resetRecovery').value.trim();
-            const newPass = document.getElementById('resetPass').value;
-            const confirmPass = document.getElementById('resetPassConfirm').value;
-            if (recovery !== owner.recovery) { showAlert('Kode pemulihan salah!', '🚫'); return; }
-            if (newPass !== confirmPass) { showAlert('Konfirmasi password tidak cocok!', '🚫'); return; }
-            owner.password = newPass;
-            setOwner(owner);
-            showAlert('Password berhasil diganti. Silakan login.', '✅');
-            switchAuthView('login');
-        }
-
-        function handleLogout() { localStorage.removeItem(STORAGE_KEYS.CURRENT_USER); checkAuth(); }
-
-        // ===== PRODUK (ADMIN) =====
-        function handleAddProduct(e) {
-            e.preventDefault();
-            const products = JSON.parse(localStorage.getItem(STORAGE_KEYS.PRODUCTS)) || [];
-            products.push({
-                id: Date.now(),
-                nama: document.getElementById('prodName').value,
-                harga: document.getElementById('prodPrice').value,
-                kategori: document.getElementById('prodCategory').value,
-                fitur: document.getElementById('prodFitur').value,
-                nomorTelepon: document.getElementById('prodPhone').value || DEFAULT_WA,
-                gambar: document.getElementById('prodImageUrl').value || 'https://via.placeholder.com/500x220/1a1a2e/9b59b6?text=No+Image'
-            });
-            localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
-            showAlert('Produk berhasil ditambahkan!', '✅');
-            e.target.reset();
-            renderProducts();
-            renderAdminProductList();
-        }
-
-        function renderAdminProductList() {
-            const products = JSON.parse(localStorage.getItem(STORAGE_KEYS.PRODUCTS)) || [];
-            const list = document.getElementById('adminProductList');
-            list.innerHTML = '';
-            if (products.length === 0) { list.innerHTML = '<p style="color:#b0b0b0; text-align:center;">Belum ada produk.</p>'; return; }
-            products.forEach(product => {
-                const item = document.createElement('div');
-                item.className = 'product-item-admin';
-                item.innerHTML = `
-                    <img src="${product.gambar}" alt="${product.nama}" onerror="this.src='https://via.placeholder.com/50/1a1a2e/9b59b6?text=IMG'">
-                    <div class="product-info-admin"><h4>${product.nama}</h4><p>${product.kategori} | ${product.harga}</p></div>
-                    <button class="btn-delete" onclick="deleteProduct(${product.id})">Hapus</button>`;
-                list.appendChild(item);
-            });
-        }
-
-        function deleteProduct(id) {
-            const p = (JSON.parse(localStorage.getItem(STORAGE_KEYS.PRODUCTS)) || []).find(x => x.id === id);
-            if (!p) return;
-            showDeleteConfirm(p.nama, () => {
-                let products = JSON.parse(localStorage.getItem(STORAGE_KEYS.PRODUCTS)) || [];
-                products = products.filter(x => x.id !== id);
-                localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
-                renderProducts();
-                renderAdminProductList();
-                showAlert('Produk telah dihapus!', '🗑️');
-            });
-        }
-
-        // ===== DIALOG KUSTOM =====
-        function showDeleteConfirm(prodName, onYes) {
-            document.getElementById('confirmProdName').textContent = prodName;
-            document.getElementById('confirmOverlay').classList.add('active');
-            document.getElementById('confirmYes').onclick = () => { hideConfirm(); onYes(); };
-        }
-        function hideConfirm() { document.getElementById('confirmOverlay').classList.remove('active'); }
-        function showAlert(message, icon) {
-            document.getElementById('alertText').textContent = message;
-            document.getElementById('alertIcon').textContent = icon || '✅';
-            document.getElementById('alertOverlay').classList.add('active');
-        }
-        function hideAlert() { document.getElementById('alertOverlay').classList.remove('active'); }
-
-        init();
+        loadProducts();
     </script>
 </body>
-</html>
+    </html>
