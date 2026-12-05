@@ -49,8 +49,13 @@
         .modal-content .btn-batal { display: inline-block; background: #000; color: #fff; font-size: 0.95rem; font-weight: 700; padding: 10px 22px; border: 2px solid #9b59b6; border-radius: 50px; cursor: pointer; text-decoration: none; transition: all 0.3s ease; flex: 1; max-width: 140px; text-align: center; }
         .modal-content .btn-batal:hover { background: #9b59b6; transform: scale(1.05); }
         .modal-content .btn-close { position: absolute; top: 10px; right: 14px; background: none; border: none; color: #fff; font-size: 1.6rem; cursor: pointer; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; }
-        .admin-fab { position: fixed; bottom: 20px; right: 20px; background: #1a1a2e; border: 2px solid #9b59b6; color: #fff; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 0 15px rgba(155, 89, 182, 0.5); z-index: 900; font-size: 1.5rem; transition: all 0.3s ease; }
-        .admin-fab:hover { transform: scale(1.1); background: #9b59b6; }
+
+        /* ===== TOMBOL ADMIN DI HEADER (KANAN ATAS) ===== */
+        .admin-fab { position: absolute; top: 14px; right: 20px; background: rgba(0,0,0,0.35); border: 2px solid #b026ff; color: #fff; width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 0 12px rgba(176,38,255,0.55), inset 0 0 8px rgba(176,38,255,0.25); z-index: 10; transition: all 0.3s ease; }
+        .admin-fab:hover { transform: scale(1.12); background: #9b59b6; box-shadow: 0 0 22px rgba(176,38,255,0.85); }
+        .admin-fab:active { transform: scale(0.95); }
+        .admin-fab .icon { width: 24px; height: 24px; object-fit: contain; filter: brightness(0) invert(1); }
+
         .admin-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(8px); padding: 20px; }
         .admin-overlay.active { display: flex; animation: fadeIn 0.3s ease; }
         .admin-panel { background: #1a1a2e; border: 2px solid #9b59b6; border-radius: 20px; padding: 24px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; box-shadow: 0 0 30px rgba(155, 89, 182, 0.4); }
@@ -80,6 +85,7 @@
         .upload-progress { width: 100%; height: 6px; background: #0a0a0a; border-radius: 3px; margin-top: 8px; overflow: hidden; display: none; }
         .upload-progress.active { display: block; }
         .upload-progress-bar { height: 100%; background: linear-gradient(90deg, #9b59b6, #b026ff); width: 0%; transition: width 0.3s; }
+        #productFormContainer { margin-top: 16px; border: 1px dashed #9b59b6; border-radius: 12px; padding: 16px; background: rgba(0,0,0,0.25); animation: fadeIn 0.3s ease; }
         .c-dialog { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.82); backdrop-filter: blur(6px); z-index: 3000; justify-content: center; align-items: center; padding: 20px; }
         .c-dialog.active { display: flex; animation: fadeIn 0.25s ease; }
         .c-box { background: #1a1a2e; border: 2px solid #9b59b6; border-radius: 20px; padding: 26px 22px; max-width: 360px; width: 100%; text-align: center; box-shadow: 0 0 35px rgba(155,89,182,0.5); animation: slideUp 0.3s ease; }
@@ -107,6 +113,8 @@
             .header-subtitle { font-size: 12px; }
             .modal-content { padding: 16px 14px; max-width: 320px; }
             .admin-panel { padding: 16px; }
+            .admin-fab { width: 42px; height: 42px; top: 12px; right: 16px; }
+            .admin-fab .icon { width: 22px; height: 22px; }
         }
     </style>
 </head>
@@ -115,6 +123,8 @@
     <header>
         <h1 class="header-title">Ndukuh Web Studio</h1>
         <h2 class="header-subtitle">Building Digital Experiences</h2>
+        <!-- Tombol admin pindah ke sini (kanan atas header) -->
+        <button class="admin-fab" onclick="openAdminPanel()" title="Admin Panel"><img src="assets/ikon/login.png" class="icon" alt="login"></button>
     </header>
 
     <a href="https://wa.me/62895417139248" class="btn-whatsapp" target="_blank">
@@ -140,8 +150,6 @@
             </div>
         </div>
     </div>
-
-    <button class="admin-fab" onclick="openAdminPanel()" title="Admin Panel"><img src="assets/ikon/login.png" class="icon" alt="login"></button>
 
     <div class="admin-overlay" id="adminOverlay">
         <div class="admin-panel">
@@ -181,21 +189,28 @@
                     Produk tersimpan di Firebase, gambar di Cloudinary. Semua pengunjung melihat produk yang Anda tambah.
                 </div>
 
-                <form id="addProductForm" onsubmit="handleAddProduct(event)">
-                    <div class="form-group"><label>Nama Produk</label><input type="text" id="prodName" required placeholder="Contoh: Paket Premium"></div>
-                    <div class="form-group"><label>Harga</label><input type="text" id="prodPrice" required placeholder="Contoh: Rp 200.000 - Rp 500.000"></div>
-                    <div class="form-group"><label>Kategori</label><input type="text" id="prodCategory" required placeholder="Basic / Business / Portofolio / Lainnya"></div>
-                    <div class="form-group"><label>Fitur (pisahkan dengan | )</label><input type="text" id="prodFitur" required placeholder="HTML | CSS | JS | PHP | MySQL"></div>
-                    <div class="form-group"><label>Nomor WhatsApp (opsional)</label><input type="text" id="prodPhone" placeholder="62895417139248"></div>
-                    <div class="form-group">
-                        <label>📷 Upload Gambar (dari galeri/file manager)</label>
-                        <input type="file" id="prodImageFile" accept="image/*" required onchange="handleImagePreview(this)">
-                        <img id="imagePreview" class="upload-preview" alt="Preview">
-                        <div class="upload-progress" id="uploadProgress"><div class="upload-progress-bar" id="uploadProgressBar"></div></div>
-                        <p style="color:#b0b0b0; font-size:0.75rem; margin-top:6px;">Maksimal 2MB. Format: JPG, PNG, WebP</p>
-                    </div>
-                    <button type="submit" class="btn-primary" id="submitBtn">Tambah Produk</button>
-                </form>
+                <!-- Tombol pembuka form -->
+                <button type="button" class="btn-primary" id="toggleFormBtn" onclick="toggleProductForm()">➕ Tambahkan Produk</button>
+
+                <!-- Form isian (tersembunyi sampai tombol di atas ditekan) -->
+                <div id="productFormContainer" class="hidden">
+                    <form id="addProductForm" onsubmit="handleAddProduct(event)">
+                        <div class="form-group"><label>Nama Produk</label><input type="text" id="prodName" required placeholder="Contoh: Paket Premium"></div>
+                        <div class="form-group"><label>Harga</label><input type="text" id="prodPrice" required placeholder="Contoh: Rp 200.000 - Rp 500.000"></div>
+                        <div class="form-group"><label>Kategori</label><input type="text" id="prodCategory" required placeholder="Basic / Business / Portofolio / Lainnya"></div>
+                        <div class="form-group"><label>Fitur (pisahkan dengan | )</label><input type="text" id="prodFitur" required placeholder="HTML | CSS | JS | PHP | MySQL"></div>
+                        <div class="form-group"><label>Nomor WhatsApp (opsional)</label><input type="text" id="prodPhone" placeholder="62895417139248"></div>
+                        <div class="form-group">
+                            <label>📷 Upload Gambar (dari galeri/file manager)</label>
+                            <input type="file" id="prodImageFile" accept="image/*" required onchange="handleImagePreview(this)">
+                            <img id="imagePreview" class="upload-preview" alt="Preview">
+                            <div class="upload-progress" id="uploadProgress"><div class="upload-progress-bar" id="uploadProgressBar"></div></div>
+                            <p style="color:#b0b0b0; font-size:0.75rem; margin-top:6px;">Maksimal 2MB. Format: JPG, PNG, WebP</p>
+                        </div>
+                        <button type="submit" class="btn-primary" id="submitBtn">Simpan Produk</button>
+                        <button type="button" class="btn-primary btn-secondary" onclick="toggleProductForm()">Tutup Form</button>
+                    </form>
+                </div>
 
                 <div class="product-list-admin">
                     <h3 style="color:#fff; margin-bottom:15px; font-size:1.1rem;">Daftar Produk Aktif</h3>
@@ -235,7 +250,6 @@
         import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // ===== FIREBASE CONFIG (Sudah diisi otomatis) =====
         const firebaseConfig = {
             apiKey: "AIzaSyBfZ5WMiu0q0pIWYCoATL0uh554N4GJsb8",
             authDomain: "ndukuh-web-studio.firebaseapp.com",
@@ -246,10 +260,8 @@
             measurementId: "G-3R9R266SN7"
         };
 
-        // ===== ADMIN EMAIL (Email Anda) =====
         const ADMIN_EMAIL = "rezkyamirul2012@gmail.com";
 
-        // ===== CLOUDINARY =====
         const CLOUDINARY_CLOUD = "sf8gsbwl";
         const CLOUDINARY_PRESET = "ndukuh";
         const DEFAULT_WA = "62895417139248";
@@ -290,10 +302,13 @@
                 await createUserWithEmailAndPassword(auth, email, pass);
                 showAlert('Akun admin berhasil dibuat! 👑', '✅');
             } catch (error) {
-                let msg = 'Terjadi kesalahan.';
-                if (error.code === 'auth/email-already-in-use') msg = 'Email sudah terdaftar.';
+                let msg = 'Error: ' + (error.code || error.message);
+                if (error.code === 'auth/email-already-in-use') msg = 'Email sudah terdaftar. Silakan login.';
                 else if (error.code === 'auth/weak-password') msg = 'Password terlalu lemah (min. 6 karakter).';
                 else if (error.code === 'auth/invalid-email') msg = 'Format email tidak valid.';
+                else if (error.code === 'auth/operation-not-allowed') msg = 'Authentication Email/Password belum diaktifkan di Firebase Console!';
+                else if (error.code === 'auth/unauthorized-domain') msg = 'Domain website belum didaftarkan di Firebase!';
+                else if (error.code === 'auth/network-request-failed') msg = 'Koneksi internet bermasalah.';
                 showAlert(msg, '🚫');
             } finally { btn.disabled = false; btn.textContent = 'Daftar'; }
         };
@@ -306,10 +321,12 @@
             btn.disabled = true; btn.textContent = 'Memproses...';
             try { await signInWithEmailAndPassword(auth, email, pass); }
             catch (error) {
-                let msg = 'Email atau password salah.';
-                if (error.code === 'auth/user-not-found') msg = 'Akun tidak ditemukan.';
+                let msg = 'Error: ' + (error.code || error.message);
+                if (error.code === 'auth/user-not-found') msg = 'Akun tidak ditemukan. Silakan daftar dulu.';
                 else if (error.code === 'auth/wrong-password') msg = 'Password salah.';
+                else if (error.code === 'auth/invalid-credential') msg = 'Email atau password salah.';
                 else if (error.code === 'auth/too-many-requests') msg = 'Terlalu banyak percobaan. Coba lagi nanti.';
+                else if (error.code === 'auth/network-request-failed') msg = 'Koneksi internet bermasalah.';
                 showAlert(msg, '🚫');
             } finally { btn.disabled = false; btn.textContent = 'Masuk'; }
         };
@@ -317,7 +334,32 @@
         window.handleLogout = async function() { await signOut(auth); showAlert('Berhasil logout.', '👋'); };
 
         function showAuth() { document.getElementById('authSection').classList.remove('hidden'); document.getElementById('dashboardSection').classList.add('hidden'); }
-        function showDashboard() { document.getElementById('authSection').classList.add('hidden'); document.getElementById('dashboardSection').classList.remove('hidden'); document.getElementById('adminEmail').textContent = currentUser.email; renderAdminProductList(); }
+        function showDashboard() {
+            document.getElementById('authSection').classList.add('hidden');
+            document.getElementById('dashboardSection').classList.remove('hidden');
+            document.getElementById('adminEmail').textContent = currentUser.email;
+            // Pastikan form tertutup saat baru masuk dashboard
+            closeProductForm();
+            renderAdminProductList();
+        }
+
+        // ===== TOGGLE FORM TAMBAH PRODUK =====
+        window.toggleProductForm = function() {
+            const container = document.getElementById('productFormContainer');
+            const btn = document.getElementById('toggleFormBtn');
+            if (container.classList.contains('hidden')) {
+                container.classList.remove('hidden');
+                btn.textContent = '✖️ Tutup Form Tambah';
+            } else {
+                closeProductForm();
+            }
+        };
+        function closeProductForm() {
+            const container = document.getElementById('productFormContainer');
+            const btn = document.getElementById('toggleFormBtn');
+            if (container) container.classList.add('hidden');
+            if (btn) btn.textContent = '➕ Tambahkan Produk';
+        }
 
         // ===== UPLOAD KE CLOUDINARY =====
         function uploadToCloudinary(file, onProgress) {
@@ -361,10 +403,11 @@
                 document.getElementById('addProductForm').reset();
                 document.getElementById('imagePreview').classList.remove('active');
                 currentImageFile = null; progressBar.style.width = '0%'; progressEl.classList.remove('active');
+                closeProductForm(); // tutup form setelah sukses
                 renderAdminProductList(); loadProducts();
             } catch (error) {
                 console.error(error); showAlert('Gagal: ' + error.message, '🚫');
-            } finally { btn.disabled = false; btn.textContent = 'Tambah Produk'; }
+            } finally { btn.disabled = false; btn.textContent = 'Simpan Produk'; }
         };
 
         window.handleImagePreview = function(input) {
@@ -466,4 +509,4 @@
         loadProducts();
     </script>
 </body>
-    </html>
+                </html>
